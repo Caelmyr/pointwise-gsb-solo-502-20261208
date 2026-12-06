@@ -1,0 +1,30 @@
+:root {color-scheme:light; --ink:#182b27; --muted:#495d55; --field:#e6eee5; --line:#c2d1c6; --green:#204c40; --warm:#f0cb78; background:var(--field); color:var(--ink); font-family:system-ui,sans-serif;}
+* {box-sizing:border-box;}
+body {margin:0;}
+header {min-height:126px; padding:22px max(18px,calc((100% - 976px)/2)); display:flex; gap:14px; align-items:center; justify-content:space-between; background:#17352e; color:#faf4de;}
+header span {font-size:.88rem; color:#f0cb78; letter-spacing:.12em;}
+h1 {margin:2px 0 0; font:750 clamp(2rem,6vw,3.5rem)/1.02 Georgia,serif; letter-spacing:-.055em;}
+main {max-width:1016px; margin:0 auto; padding:18px; display:grid; gap:13px;}
+.original {display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:13px;}
+.panel {min-width:0; padding:16px; background:#fbfcf5; border:1px solid var(--line); box-shadow:0 2px 0 #d3ded3; border-radius:10px;}
+h2 {margin:0 0 10px; font-size:1.07rem;}
+h3 {font-size:.95rem;}
+p,output,.position {font-size:.88rem; margin:8px 0; line-height:1.55; overflow-wrap:anywhere;}
+output,.position {display:block; color:#254c40; font-weight:700;}
+p {color:var(--muted);}
+canvas {display:block; max-width:100%; height:auto; border-radius:7px; margin:8px 0 10px;}
+.controls,.fields {display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+button,.file-button {font:inherit; font-size:.86rem; font-weight:700; border:1px solid var(--green); border-radius:5px; min-height:39px; padding:8px 11px; color:#fff; background:var(--green); cursor:pointer;}
+button.secondary,.file-button {color:#24453b; background:#f5f6e9; border-color:#a2b5a5;}
+header button.secondary {background:#f7e5b5; border-color:#f7e5b5; color:#20392f;}
+button:focus-visible,.file-button:focus-visible {outline:2px solid #9c591c; outline-offset:2px;}
+button:disabled {opacity:.42; cursor:default;}
+button[aria-pressed=true] {outline:2px solid #a67825; outline-offset:2px;}
+.log {max-height:148px; overflow:auto; padding-left:26px; font-family:ui-monospace,monospace; font-size:.83rem; line-height:1.65;}
+form label {display:flex; gap:5px; align-items:center; font-size:.83rem;}
+form .check {margin:0 0 10px;}
+form .fields {margin-bottom:10px;}
+input,select {border:1px solid #a2b5a5; border-radius:4px; background:#fbfcf5; color:var(--ink); padding:5px; font:inherit;}
+input[type=number] {width:51px;}
+input[type=file] {position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
+@media(max-width:660px) {.original {grid-template-columns:1fr;} main {padding:11px;} .panel {padding:13px;}}

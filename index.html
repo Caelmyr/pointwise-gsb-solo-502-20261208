@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge Pointer · 折棱指针台</title>
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<header><div><span>折棱试验室</span><h1>Edge Pointer</h1></div><button id="reset" class="secondary">换原针</button></header>
+<main>
+  <div class="original">
+    <section class="panel compass" aria-labelledby="bench-title">
+      <h2 id="bench-title">实跨台</h2>
+      <div id="position" class="position" aria-live="polite"></div>
+      <canvas id="net" width="360" height="200" aria-label="六个原面和此刻同一指针的世界朝向"></canvas>
+      <div id="face-controls" class="controls" aria-label="实际跨向相邻原面"></div>
+    </section>
+    <section class="panel projection" aria-labelledby="old-title">
+      <h2 id="old-title">旧过棱图</h2>
+      <canvas id="old" width="264" height="148" aria-label="旧图只显示首尾面和无向跨次"></canvas>
+      <button id="download-old" class="secondary">下载旧 PNG</button>
+    </section>
+  </div>
+  <div class="original">
+    <section class="panel" aria-labelledby="log-title">
+      <h2 id="log-title">真转针记录</h2>
+      <ol id="fold-log" class="log" aria-label="原棱、真实铰轴与磨脚"></ol>
+      <button id="download-log" class="secondary">下载真轴 CSV</button>
+    </section>
+    <section class="panel" aria-labelledby="order-title">
+      <h2 id="order-title">交班限位</h2>
+      <form id="order-form">
+        <label class="check"><input id="work" type="checkbox"> 实跨服从这张工单</label>
+        <div class="fields">
+          <label>总折次 <input id="moves" type="number" min="1" max="14" required></label>
+          <label>磨脚量 <input id="wear" type="number" min="0" max="56" required></label>
+          <label>保护棱 <select id="guard"></select></label>
+        </div>
+        <button type="submit" class="secondary">更新限位</button>
+      </form>
+      <output id="order-review"></output>
+    </section>
+  </div>
+  <section class="panel receiver" aria-labelledby="receiver-title">
+    <h2 id="receiver-title">封针与独立折座</h2>
+    <p id="sealed"></p>
+    <div class="controls"><button id="seal">封实际回正原针</button><div id="fixtures" class="controls"></div></div>
+    <div id="receiver-live" hidden>
+      <h3 id="current-fixture"></h3>
+      <div class="controls"><button id="advance">扳至下一面</button><button id="measure">真压当前锁槽</button></div>
+      <output id="receiver-position"></output>
+      <p id="receiver-old"></p><p id="receiver-verdict"></p>
+      <ol id="receiver-log" class="log" aria-label="每槽的真实端、针向与槽向"></ol>
+      <button id="download-receipt" class="secondary">下载原夹证</button>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="archive-title">
+    <h2 id="archive-title">原档</h2>
+    <div class="controls"><button id="save" class="secondary">保存本台</button><button id="reopen" class="secondary">重开本台</button><button id="download-work" class="secondary">下载原档</button><label for="import" class="file-button">导入原档</label><input id="import" type="file" accept="application/json,.json"></div>
+    <output id="message" aria-live="polite"></output>
+  </section>
+</main>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>
