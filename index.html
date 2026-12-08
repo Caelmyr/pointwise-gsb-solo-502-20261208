@@ -54,6 +54,58 @@
       <button id="download-receipt" class="secondary">下载原夹证</button>
     </div>
   </section>
+  <section class="panel roll-level" aria-labelledby="roll-title">
+    <h2 id="roll-title">实体滚印关 · 固定针 L 墨头立方体</h2>
+    <p class="hint">普通来料先在实跨台点「换原针」并下载原档（同一真实原针 U 面朝 E、无已走折），再上传该普通档开局。棋盘 4 列 × 3 行，初占 (0,1)，目标格 (1,1)，交付口 (3,1)；墨头仅两次可转印墨。</p>
+    <div class="controls">
+      <label for="roll-source" class="file-button">上传普通原档开局</label><input id="roll-source" type="file" accept="application/json,.json">
+      <button id="roll-reset" class="secondary">同一原件重开本局</button>
+    </div>
+    <output id="roll-status" class="position" aria-live="polite"></output>
+    <div class="roll-layout">
+      <div>
+        <canvas id="roll-board" width="360" height="270" aria-label="滚印棋盘、实体当前位置朝向与地面真实墨迹"></canvas>
+        <h3>地面墨像放大预览（原像为 36×27，下载的才是原生 PNG）</h3>
+        <canvas id="roll-preview" width="216" height="162" aria-label="地面墨迹 6 倍放大预览，不替代原生 PNG"></canvas>
+        <div class="dpad" aria-label="四向手动滚落">
+          <span></span><button id="roll-N" class="secondary">北 N</button><span></span>
+          <button id="roll-W" class="secondary">西 W</button><button id="roll-S" class="secondary">南 S</button><button id="roll-E" class="secondary">东 E</button>
+        </div>
+      </div>
+      <div class="roll-side">
+        <h3>完成路线（有限状态实时搜索）</h3>
+        <div class="controls">
+          <button id="plan-search" class="secondary">从当前现场构造可执行路线</button>
+        </div>
+        <div class="controls plan-buttons">
+          <button id="plan-default" class="secondary" disabled>默认·较早交付（无可执行单）</button>
+          <button id="plan-saving" class="secondary" disabled>相反取舍·留墨续接（无第二损益）</button>
+        </div>
+        <p id="plan-queue" class="hint"></p>
+        <div class="controls">
+          <button id="plan-step" class="secondary" disabled>执行下一滚</button>
+          <button id="plan-finish" class="secondary" disabled>执行到交付</button>
+        </div>
+        <h3>续单与冷开</h3>
+        <div class="controls">
+          <button id="followup" class="secondary" disabled>承接续单（首单交付后开启）</button>
+        </div>
+        <div class="controls">
+          <button id="roll-cold-save" class="secondary">本机冷存</button>
+          <button id="roll-cold-reopen" class="secondary">本机冷开复演</button>
+          <button id="roll-download-cold" class="secondary">下载冷档</button>
+          <label for="roll-cold-file" class="file-button">冷档文件冷开</label><input id="roll-cold-file" type="file" accept="application/json,.json">
+        </div>
+        <div class="controls">
+          <button id="roll-download-png" class="secondary">下载地面原生 PNG（36×27）</button>
+          <button id="roll-download-ledger" class="secondary">下载真实接触账</button>
+        </div>
+      </div>
+    </div>
+    <p id="roll-message" class="hint" aria-live="polite"></p>
+    <h3>真实接触账（每次滚落都是新接触，含同格重复与干接触）</h3>
+    <ol id="roll-contact-log" class="log"></ol>
+  </section>
   <section class="panel" aria-labelledby="archive-title">
     <h2 id="archive-title">原档</h2>
     <div class="controls"><button id="save" class="secondary">保存本台</button><button id="reopen" class="secondary">重开本台</button><button id="download-work" class="secondary">下载原档</button><label for="import" class="file-button">导入原档</label><input id="import" type="file" accept="application/json,.json"></div>
@@ -61,5 +113,6 @@
   </section>
 </main>
 <script type="module" src="src/app.mjs"></script>
+<script type="module" src="src/rollapp.mjs"></script>
 </body>
 </html>

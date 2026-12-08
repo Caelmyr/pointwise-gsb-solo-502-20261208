@@ -27,4 +27,27 @@ form .fields {margin-bottom:10px;}
 input,select {border:1px solid #a2b5a5; border-radius:4px; background:#fbfcf5; color:var(--ink); padding:5px; font:inherit;}
 input[type=number] {width:51px;}
 input[type=file] {position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;}
-@media(max-width:660px) {.original {grid-template-columns:1fr;} main {padding:11px;} .panel {padding:13px;}}
+.roll-level .hint {font-size:.82rem;}
+.roll-layout {display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; align-items:start;}
+.roll-side h3 {margin:12px 0 7px;}
+.roll-side h3:first-child {margin-top:2px;}
+.plan-buttons {flex-direction:column; align-items:stretch;}
+.plan-buttons button {text-align:left;}
+.dpad {display:grid; grid-template-columns:repeat(3,1fr); gap:7px; max-width:300px;}
+.dpad span {min-height:39px;}
+#roll-board {background:#eef5ee; width:100%; max-width:360px;}
+#roll-preview {background:#fff; width:100%; max-width:216px; border:1px solid var(--line);}
+#roll-status {white-space:pre-line;}
+@media(max-width:660px) {
+  .original {grid-template-columns:1fr;} main {padding:11px;} .panel {padding:13px;}
+  .roll-layout {grid-template-columns:1fr;}
+}
+@media(max-width:420px) {
+  header {padding:16px 12px; min-height:0;}
+  main {padding:8px; gap:9px;}
+  .panel {padding:11px; border-radius:8px;}
+  .dpad {max-width:none;}
+  .dpad button, .roll-side button, .file-button {min-height:42px; flex:1 1 auto;}
+  #roll-board {min-width:0;}
+  h2 {font-size:1rem;}
+}
